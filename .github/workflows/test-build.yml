@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ↓↓↓ 第 1 张任务卡会按项目改写这一段 ↓↓↓
+      # Node 项目示例：
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      # - run: npm install
+      # - run: npm test
+      # - run: npm run build
+      - name: 占位检查（确认代码已拉取）
+        run: echo "CI 骨架已运行，等待第 1 张任务卡接入真实的测试与构建命令"
